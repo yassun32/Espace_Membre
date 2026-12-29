@@ -1,30 +1,68 @@
+<?php
+session_start();
+
+require_once "../config/database.php";
+
+// Vérifier si l'utilisateur est connecté
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit;
+}
+
+// Traitement de la suppression
+if (isset($_POST['supprimer'])) {
+
+    $id = $_SESSION['user_id'];
+
+    try {
+        $sql = "DELETE FROM membres WHERE id = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        session_unset();
+        session_destroy();
+
+        header("Location: connexion.php");
+        exit;
+
+    } catch (PDOException $e) {
+        $erreur = "Erreur lors de la suppression du compte.";
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Supprimer mon compte</title>
-</head>
-<body>
 
-    <h1>Supprimer mon compte</h1>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Supprimer mon compte</title>
+    </head>
 
-    <p>Êtes-vous sûr de vouloir supprimer votre compte ?</p>
+    <body>
 
-    <p>Votre profil et votre historique de connexions seront supprimés.</p>
+        <h1>Supprimer mon compte</h1>
 
-    <p>Cette action est définitive.</p>
+        <p>Êtes-vous sûr de vouloir supprimer votre compte ?</p>
 
-    <form action="supprimer.php" method="POST">
+        <p>Votre profil et votre historique de connexions seront supprimés.</p>
 
-        <button type="submit" name="supprimer">
-            Oui, supprimer
-        </button>
+        <p>Cette action est définitive.</p>
 
-        <a href="profil.php">Annuler</a>
+        <?php if (isset($erreur)): ?>
+            <p><?= htmlspecialchars($erreur) ?></p>
+        <?php endif; ?>
 
-    </form>
+        <form action="" method="POST">
+            <button type="submit" name="supprimer">
+                Oui, supprimer
+            </button>
 
-</body>
+            <a href="profil.php">Annuler</a>
+        </form>
+
+    </body>
+
 </html>
