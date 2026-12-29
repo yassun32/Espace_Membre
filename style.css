@@ -1,0 +1,341 @@
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f6f7fc;
+    color: #211c41;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: #6346e8;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #4125bc;
+}
+
+p {
+    color: #67677e;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background-color: white;
+    padding: 20px 7%;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #6346e8;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: #48485e;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #6346e8;
+}
+
+nav a:last-child {
+    background-color: #6346e8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+nav a:last-child:hover {
+    background-color: #4c32c9;
+}
+
+/* ================= ACCUEIL ================= */
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+section:first-child {
+    position: relative;
+    background: linear-gradient(120deg, #eeeaff, #e2daff);
+    padding: 60px;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+section:first-child h2 {
+    font-size: clamp(30px, 4vw, 52px);
+    max-width: 65%;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+section:first-child p {
+    font-size: 18px;
+    margin-top: 20px;
+    max-width: 60%;
+}
+
+section:first-child::after {
+    content: "</>";
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%) rotate(12deg);
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #997aff, #4921ce);
+    color: white;
+    font-size: 55px;
+    font-weight: bold;
+    border-radius: 35px;
+    box-shadow: 0 9px #371993, 0 20px 35px #5429aa40;
+}
+
+/* ================= FORMATIONS ================= */
+
+section:nth-child(2) {
+    margin-top: 45px;
+}
+
+section:nth-child(2) h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
+}
+
+li {
+    background-color: white;
+    padding: 35px 20px;
+    border-radius: 16px;
+    border-top: 4px solid #6346e8;
+    box-shadow: 0 5px 20px #00000008;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+li:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #00000012;
+}
+
+li:nth-child(2) {
+    border-color: #f59e0b;
+}
+
+li:nth-child(3) {
+    border-color: #10b981;
+}
+
+li:nth-child(4) {
+    border-color: #ec4899;
+}
+
+/* ================= FORMULAIRES ================= */
+
+body:has(> form) {
+    width: 92%;
+    max-width: 460px;
+    margin: 6vh auto;
+    text-align: center;
+}
+
+body:has(> form) h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+form {
+    background-color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin: 20px 0;
+    text-align: left;
+    box-shadow: 0 10px 40px #29176a12;
+    border: 1px solid #eeeeff;
+}
+
+label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #dcddeb;
+    border-radius: 10px;
+    background-color: #fafaff;
+    color: #211c41;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #6346e8;
+    background-color: white;
+    box-shadow: 0 0 0 4px #6346e818;
+}
+
+/* ================= BUTTONS ================= */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #6346e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #4c32c9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px #6346e840;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ================= PROFIL ================= */
+
+body > p {
+    margin: 15px 0;
+}
+
+body > a {
+    display: block;
+    margin-top: 15px;
+}
+
+a[href="supprimer.php"] {
+    color: #dc2626;
+}
+
+a[href="supprimer.php"]:hover {
+    color: #991b1b;
+}
+
+a[href="logout.php"] {
+    color: #6346e8;
+}
+
+/* ================= SUPPRESSION ================= */
+
+form[action="supprimer.php"] {
+    text-align: center;
+}
+
+form[action="supprimer.php"] button {
+    background-color: #dc2626;
+    margin-bottom: 18px;
+}
+
+form[action="supprimer.php"] button:hover {
+    background-color: #b91c1c;
+    box-shadow: 0 5px 15px #dc262630;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    background-color: white;
+    border-top: 1px solid #eeeeff;
+    font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 720px) {
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    section:first-child {
+        padding: 30px;
+    }
+
+    section:first-child h2,
+    section:first-child p {
+        max-width: 100%;
+    }
+
+    section:first-child::after {
+        display: none;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 22px;
+    }
+}
