@@ -1,7 +1,7 @@
 
 DROP DATABASE IF EXISTS espace_membre;
 
-CREATE DATABASE espace_membre
+CREATE DATABASE espace_membre;
 -- CHARACTER SET utf8mb4 identifiant de type d' ecreteur
 -- COLLATE utf8mb4_unicode_ci;
 
